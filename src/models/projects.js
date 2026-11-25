@@ -101,11 +101,30 @@ const getProjectsByCategoryId = async (categoryId) => {
     return result.rows;
 };
 
+const createProject = async (organizationId, title, description, location, date) => {
+    const result = await db.query(`
+        INSERT INTO project (organization_id, title, description, location, date)
+        VALUES ($1, $2, $3, $4, $5) RETURNING project_id;
+    `, [organizationId, title, description, location, date]);
+    return result.rows[0].project_id;
+};
+
+const updateProject = async (id, organizationId, title, description, location, date) => {
+    const result = await db.query(`
+        UPDATE project SET organization_id = $1, title = $2, description = $3, location = $4, date = $5
+        WHERE project_id = $6 RETURNING project_id;
+    `, [organizationId, title, description, location, date, id]);
+    if (!result.rows.length) throw new Error('Failed to update project');
+    return result.rows[0].project_id;
+};
+
 // Export the model functions
 export {
     getAllProjects,
     getProjectsByOrganizationId,
     getUpcomingProjects,
     getProjectDetails,
-    getProjectsByCategoryId
+    getProjectsByCategoryId,
+    createProject,
+    updateProject
 };

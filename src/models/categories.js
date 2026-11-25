@@ -63,11 +63,19 @@ const updateCategory = async (categoryId, name) => {
     await db.query(query, queryParams);
 };
 
+const updateCategoryAssignments = async (projectId, categoryIds = []) => {
+    await db.query('DELETE FROM project_category WHERE project_id = $1;', [projectId]);
+    for (const categoryId of categoryIds) {
+        await db.query('INSERT INTO project_category (project_id, category_id) VALUES ($1, $2);', [projectId, categoryId]);
+    }
+};
+
 // Export the model functions
 export {
     getAllCategories,
     getCategoryDetails,
     getCategoriesByProjectId,
     createCategory,
-    updateCategory
+    updateCategory,
+    updateCategoryAssignments
 };

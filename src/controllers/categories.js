@@ -6,7 +6,8 @@ import {
     createCategory,
     updateCategory
 } from '../models/categories.js';
-import { getProjectsByCategoryId } from '../models/projects.js';
+import { getProjectsByCategoryId, getProjectDetails } from '../models/projects.js';
+import { getCategoriesByProjectId, updateCategoryAssignments } from '../models/categories.js';
 
 // Define validation rules
 const categoryValidation = [
@@ -102,6 +103,20 @@ const processEditCategoryForm = async (req, res) => {
     }
 };
 
+const showAssignCategoriesForm = async (req, res, next) => {
+    const projectDetails = await getProjectDetails(req.params.projectId);
+    if (!projectDetails) { const err = new Error('Project Not Found'); err.status = 404; return next(err); }
+    const [categories, assignedCategories] = await Promise.all([getAllCategories(), getCategoriesByProjectId(req.params.projectId)]);
+    res.render('assign-categories', { title: 'Assign Categories to Project', projectDetails, categories, assignedCategories });
+};
+const processAssignCategoriesForm = async (req, res) => {
+    const raw = req.body.categoryIds;
+    const categoryIds = (Array.isArray(raw) ? raw : raw ? [raw] : []).filter(id => /^\d+$/.test(id));
+    await updateCategoryAssignments(req.params.projectId, categoryIds);
+    req.flash('success', 'Project categories updated.');
+    res.redirect(`/project/${req.params.projectId}`);
+};
+
 // Export any controller functions
 export {
     categoryValidation,
@@ -110,5 +125,7 @@ export {
     showNewCategoryForm,
     processNewCategoryForm,
     showEditCategoryForm,
-    processEditCategoryForm
+    processEditCategoryForm,
+    showAssignCategoriesForm,
+    processAssignCategoriesForm
 };

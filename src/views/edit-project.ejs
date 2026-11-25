@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<main><h1><%= title %></h1>
+<form action="/edit-project/<%= projectDetails.project_id %>" method="POST">
+  <label for="title">Project title</label><input id="title" name="title" value="<%= projectDetails.title %>" required minlength="3" maxlength="200">
+  <label for="description">Description</label><textarea id="description" name="description" required maxlength="999"><%= projectDetails.description %></textarea>
+  <label for="location">Location</label><input id="location" name="location" value="<%= projectDetails.location %>" required maxlength="199">
+  <label for="date">Date</label><input id="date" name="date" type="date" value="<%= new Date(projectDetails.date).toISOString().slice(0, 10) %>" required>
+  <label for="organizationId">Organization</label><select id="organizationId" name="organizationId" required><% organizations.forEach(org => { %><option value="<%= org.organization_id %>" <%= Number(projectDetails.organization_id) === Number(org.organization_id) ? 'selected' : '' %>><%= org.name %></option><% }); %></select>
+  <button type="submit">Save changes</button>
+</form></main>
+<%- include('partials/footer') %>

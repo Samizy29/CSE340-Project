@@ -1,0 +1,9 @@
+<%- include('partials/header') %>
+<main><h1><%= title %></h1><h2><%= projectDetails.title %></h2>
+<form action="/assign-categories/<%= projectDetails.project_id %>" method="POST">
+  <% categories.forEach(category => { const checked = assignedCategories.some(item => Number(item.category_id) === Number(category.category_id)); %>
+    <label><input type="checkbox" name="categoryIds" value="<%= category.category_id %>" <%= checked ? 'checked' : '' %>> <%= category.name %></label>
+  <% }); %>
+  <button type="submit">Save categories</button>
+</form></main>
+<%- include('partials/footer') %>

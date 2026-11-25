@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Organization placeholder logo">
+  <rect width="320" height="180" rx="16" fill="#e8f0e8"/>
+  <circle cx="160" cy="70" r="32" fill="#3c7651"/>
+  <path d="M160 91c-4-27 10-42 31-48-1 19-10 35-31 48Zm-2-5c-4-18-16-27-31-30 1 15 11 28 31 30Z" fill="#fff"/>
+  <text x="160" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#244b33">Community Organization</text>
+</svg>
