@@ -56,11 +56,15 @@ const updateCategory = async (categoryId, name) => {
     const query = `
         UPDATE category
         SET name = $1
-        WHERE category_id = $2;
+        WHERE category_id = $2
+        RETURNING category_id;
     `;
 
     const queryParams = [name, categoryId];
-    await db.query(query, queryParams);
+    const result = await db.query(query, queryParams);
+    if (result.rows.length === 0) {
+        throw new Error('Failed to update category');
+    }
 };
 
 const updateCategoryAssignments = async (projectId, categoryIds = []) => {

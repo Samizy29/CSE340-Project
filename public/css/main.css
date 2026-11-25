@@ -97,6 +97,70 @@ h2 {
     font-size: 1.5rem;
 }
 
+/* ---------- Forms ---------- */
+form {
+    display: grid;
+    gap: 0.65rem;
+    max-width: 42rem;
+    margin: 1.5rem 0;
+}
+
+form label {
+    color: var(--color-primary);
+    font-weight: 650;
+}
+
+form input:not([type="checkbox"]),
+form textarea,
+form select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #718096;
+    border-radius: 5px;
+    background: #fff;
+    color: var(--color-text);
+    font: inherit;
+}
+
+form textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+form input:focus-visible,
+form textarea:focus-visible,
+form select:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+form button {
+    justify-self: start;
+    margin-top: 0.5rem;
+    padding: 0.7rem 1.1rem;
+    border: 0;
+    border-radius: 5px;
+    background: var(--color-primary);
+    color: #fff;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+form button:hover,
+form button:focus-visible {
+    background: var(--color-accent);
+}
+
+form input[type="checkbox"] {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-right: 0.4rem;
+    accent-color: var(--color-accent);
+    vertical-align: middle;
+}
+
 main ul {
     display: grid;
     gap: 0.75rem;
