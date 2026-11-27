@@ -1,7 +1,9 @@
 <%- include('partials/header') %>
 <main>
     <h1><%= title %></h1>
-    <p><a href="/new-project">Add a new service project</a></p>
+    <% if (user && user.role_name === 'admin') { %>
+        <p><a href="/new-project">Add a new service project</a></p>
+    <% } %>
 
     <ul>
         <% projects.forEach(project => { %>

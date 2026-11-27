@@ -40,9 +40,15 @@ app.use(session({
 }));
 app.use(flash());
 
-// Make flash messages available to every view
+// Make authentication state and flash messages available to every view
 app.use((req, res, next) => {
+    if (req.path === '/login' && req.query.loggedOut === '1') {
+        req.flash('success', 'You have been logged out.');
+    }
     res.locals.flash = req.flash();
+    res.locals.isLoggedIn = Boolean(req.session?.user);
+    res.locals.user = req.session?.user || null;
+    res.locals.NODE_ENV = NODE_ENV;
     next();
 });
 

@@ -15,7 +15,9 @@
         <p>There are no service projects in this category yet.</p>
     <% } %>
 
-    <p><a href="/edit-category/<%= categoryDetails.category_id %>">Edit this category</a></p>
+    <% if (user && user.role_name === 'admin') { %>
+        <p><a href="/edit-category/<%= categoryDetails.category_id %>">Edit this category</a></p>
+    <% } %>
     <p><a href="/categories">Back to all categories</a></p>
 </main>
 <%- include('partials/footer') %>
