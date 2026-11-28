@@ -5,7 +5,7 @@ import { authenticateUser, createUser, getAllUsers } from '../models/users.js';
 const registrationValidation = [
     body('name').trim().notEmpty().withMessage('Name is required').isLength({ max: 150 }).withMessage('Name must be 150 characters or fewer'),
     body('email').trim().isEmail().withMessage('Enter a valid email address').normalizeEmail().isLength({ max: 255 }).withMessage('Email must be 255 characters or fewer'),
-    body('password').isLength({ min: 8, max: 72 }).withMessage('Password must be between 8 and 72 characters')
+    body('password').isLength({ min: 7, max: 72 }).withMessage('Password must be between 7 and 72 characters')
 ];
 
 const showUserRegistrationForm = (req, res) => res.render('register', { title: 'Register' });
