@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
 import { body, validationResult } from 'express-validator';
 import { authenticateUser, createUser, getAllUsers } from '../models/users.js';
+import { getVolunteeredProjects } from '../models/volunteers.js';
 
 const registrationValidation = [
     body('name').trim().notEmpty().withMessage('Name is required').isLength({ max: 150 }).withMessage('Name must be 150 characters or fewer'),
@@ -88,11 +89,19 @@ const requireRole = role => (req, res, next) => {
     next();
 };
 
-const showDashboard = (req, res) => res.render('dashboard', {
-    title: 'Dashboard',
-    name: req.session.user.name,
-    email: req.session.user.email
-});
+const showDashboard = async (req, res, next) => {
+    try {
+        const volunteeredProjects = await getVolunteeredProjects(req.session.user.user_id);
+        return res.render('dashboard', {
+            title: 'Dashboard',
+            name: req.session.user.name,
+            email: req.session.user.email,
+            volunteeredProjects
+        });
+    } catch (error) {
+        return next(error);
+    }
+};
 
 const showUsersPage = async (req, res) => res.render('users', {
     title: 'Registered Users',

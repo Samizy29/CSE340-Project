@@ -4,6 +4,7 @@ import { getCategoriesByProjectId } from '../models/categories.js';
 import { body, validationResult } from 'express-validator';
 import { getAllOrganizations } from '../models/organizations.js';
 import { createProject, updateProject } from '../models/projects.js';
+import { addVolunteer, removeVolunteer, isUserVolunteering } from '../models/volunteers.js';
 
 // Define any constants
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
@@ -35,9 +36,46 @@ const showProjectDetailsPage = async (req, res, next) => {
     }
 
     const categories = await getCategoriesByProjectId(projectId);
+    const isVolunteering = req.session?.user
+        ? await isUserVolunteering(req.session.user.user_id, projectId)
+        : false;
     const title = 'Service Project Details';
 
-    res.render('project', { title, projectDetails, categories });
+    res.render('project', { title, projectDetails, categories, isVolunteering });
+};
+
+const processVolunteerSignup = async (req, res, next) => {
+    try {
+        const project = await getProjectDetails(req.params.id);
+        if (!project) {
+            const err = new Error('Project Not Found');
+            err.status = 404;
+            return next(err);
+        }
+        await addVolunteer(req.session.user.user_id, project.project_id);
+        req.flash('success', 'You are now volunteering for this project.');
+        return res.redirect(`/project/${project.project_id}`);
+    } catch (error) {
+        return next(error);
+    }
+};
+
+const processVolunteerRemoval = async (req, res, next) => {
+    try {
+        const project = await getProjectDetails(req.params.id);
+        if (!project) {
+            const err = new Error('Project Not Found');
+            err.status = 404;
+            return next(err);
+        }
+        await removeVolunteer(req.session.user.user_id, project.project_id);
+        req.flash('success', 'You have been removed from this project.');
+        return res.redirect(req.body.returnToDashboard
+            ? '/dashboard'
+            : `/project/${project.project_id}`);
+    } catch (error) {
+        return next(error);
+    }
 };
 
 const showNewProjectForm = async (req, res) => res.render('new-project', { title: 'Add New Project', organizations: await getAllOrganizations() });
@@ -62,4 +100,4 @@ const processEditProjectForm = async (req, res) => {
 };
 
 // Export any controller functions
-export { projectValidation, showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, showEditProjectForm, processEditProjectForm };
+export { projectValidation, showProjectsPage, showProjectDetailsPage, processVolunteerSignup, processVolunteerRemoval, showNewProjectForm, processNewProjectForm, showEditProjectForm, processEditProjectForm };

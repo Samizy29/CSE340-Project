@@ -2,6 +2,7 @@
 -- Re-runnable: drops existing tables, then recreates them and inserts sample data.
 
 DROP TABLE IF EXISTS project_category;
+DROP TABLE IF EXISTS project_volunteer;
 DROP TABLE IF EXISTS project;
 DROP TABLE IF EXISTS category;
 DROP TABLE IF EXISTS organization;
@@ -94,6 +95,14 @@ CREATE TABLE project_category (
         FOREIGN KEY (project_id) REFERENCES project (project_id) ON DELETE CASCADE,
     CONSTRAINT fk_project_category_category
         FOREIGN KEY (category_id) REFERENCES category (category_id) ON DELETE CASCADE
+);
+
+-- Many-to-many: users can volunteer for multiple projects and projects can have multiple volunteers
+CREATE TABLE project_volunteer (
+    user_id INTEGER NOT NULL REFERENCES users (user_id) ON DELETE CASCADE,
+    project_id INTEGER NOT NULL REFERENCES project (project_id) ON DELETE CASCADE,
+    signed_up_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, project_id)
 );
 
 INSERT INTO project_category (project_id, category_id)

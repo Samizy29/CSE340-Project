@@ -266,3 +266,8 @@ footer p {
 }
 .flash-success { background: #e6f4ea; color: #14532d; border-color: #14532d; }
 .flash-error   { background: #fdecea; color: #7f1d1d; border-color: #7f1d1d; }
+
+.inline-form {
+    display: inline-block;
+    margin-left: 0.5rem;
+}

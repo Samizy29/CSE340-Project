@@ -5,6 +5,19 @@
         <p><a href="/edit-project/<%= projectDetails.project_id %>">Edit project</a> · <a href="/assign-categories/<%= projectDetails.project_id %>">Edit categories</a></p>
     <% } %>
 
+    <% if (user) { %>
+        <% if (isVolunteering) { %>
+            <p>You are volunteering for this project.</p>
+            <form action="/project/<%= projectDetails.project_id %>/unvolunteer" method="POST">
+                <button type="submit">Remove me as a volunteer</button>
+            </form>
+        <% } else { %>
+            <form action="/project/<%= projectDetails.project_id %>/volunteer" method="POST">
+                <button type="submit">Volunteer for this project</button>
+            </form>
+        <% } %>
+    <% } %>
+
     <p><%= projectDetails.description %></p>
 
     <p>
